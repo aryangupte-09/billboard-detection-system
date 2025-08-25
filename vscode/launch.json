@@ -1,0 +1,32 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch React App",
+            "type": "node",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/frontend",
+            "runtimeExecutable": "yarn",
+            "runtimeArgs": ["start"],
+            "env": {
+                "BROWSER": "none"
+            }
+        },
+        {
+            "name": "Launch FastAPI",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/backend/server.py",
+            "module": "uvicorn",
+            "args": ["server:app", "--host", "0.0.0.0", "--port", "8001", "--reload"],
+            "cwd": "${workspaceFolder}/backend",
+            "console": "integratedTerminal"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Launch Full Stack",
+            "configurations": ["Launch FastAPI", "Launch React App"]
+        }
+    ]
+}
